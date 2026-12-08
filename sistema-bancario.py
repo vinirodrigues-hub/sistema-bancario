@@ -1,72 +1,107 @@
-limite = 0
-saldo = 0
-print("-" * 30)
-print("$ Conta Bancaria $")
-print("-" * 30)
-senha_correta = input("Crie uma senha: ")
-while limite < 3:
 
-    senha = input("Digite sua senha: ")
-
-    if senha == senha_correta:
-        print("Acesso concedido!")
-        limite = 0
-
-        opcao = 0
+def criar_senha():
+    return input("Crie uma senha: ")
 
 
-        while opcao != 4:
+def consultar_saldo(saldo):
+    print(f"Seu saldo é de R$ {saldo:.2f}")
 
-            print("1 - Consultar saldo")
-            print("2 - Depositar dinheiro")
-            print("3 - Sacar dinheiro")
-            print("4 - Sair")
 
-            opcao = int(input("O que deseja fazer? "))
+def depositar(saldo):
+    deposito = float(input("Quanto deseja depositar? "))
 
-            if opcao == 1:
-                print(f"Seu saldo é de R$ {saldo:.2f}")
+    if deposito <= 0:
+        print("Não é possível fazer o depósito.")
+    else:
+        saldo += deposito
+        print("Ok, depositado.")
 
-            elif opcao == 2:
-                deposito = float(input("Quanto deseja depositar? "))
+    return saldo
 
-                if deposito <= 0:
-                    print("Não é possível fazer o depósito.")
-                else:
-                    saldo = deposito + saldo
-                    print("Ok, depositado.")
 
-            elif opcao == 3:
-                saque = float(input("Quanto deseja sacar? "))
+def sacar(saldo):
+    saque = float(input("Quanto deseja sacar? "))
 
-                if saque > saldo:
-                    print("Você não tem dinheiro o suficiente para efetuar o saque.")
+    if saque > saldo:
+        print("Você não tem dinheiro o suficiente para efetuar o saque.")
 
-                elif saque <= 0:
-                    print("Não é possível fazer o saque.")
+    elif saque <= 0:
+        print("Não é possível fazer o saque.")
 
-                else:
-                    saldo = saldo - saque
-                    print("Ok, sacando.")
+    else:
+        saldo -= saque
+        print("Ok, sacando.")
 
-            elif opcao == 4:
-                print("Saindo...")
+    return saldo
 
-            else:
-                print("Opção inválida!")
 
-        voltar = input("Deseja voltar ao menu de login? (s/n): ")
+def menu_bancario(saldo):
+    opcao = 0
 
-        if voltar == "s":
-            continue
+    while opcao != 4:
+        print("\n1 - Consultar saldo")
+        print("2 - Depositar dinheiro")
+        print("3 - Sacar dinheiro")
+        print("4 - Sair")
+
+        opcao = int(input("O que deseja fazer? "))
+
+        if opcao == 1:
+            consultar_saldo(saldo)
+
+        elif opcao == 2:
+            saldo = depositar(saldo)
+
+        elif opcao == 3:
+            saldo = sacar(saldo)
+
+        elif opcao == 4:
+            print("Saindo...")
+
         else:
+            print("Opção inválida!")
+
+    return saldo
+
+
+def login(senha_correta, saldo):
+    limite = 0
+
+    while limite < 3:
+        senha = input("Digite sua senha: ")
+
+        if senha == senha_correta:
+            print("Acesso concedido!")
+            return menu_bancario(saldo), True
+
+        else:
+            print("Senha incorreta! Caso erre 3 vezes sua conta será bloqueada.")
+            limite += 1
+
+    print("Conta bloqueada!")
+    return saldo, False
+
+
+def main():
+    saldo = 0
+
+    print("-" * 30)
+    print("$ Conta Bancária $")
+    print("-" * 30)
+
+    senha_correta = criar_senha()
+
+    while True:
+        saldo, acesso = login(senha_correta, saldo)
+
+        if not acesso:
+            break
+
+        voltar = input("Deseja voltar ao menu de login? (s/n): ").lower()
+
+        if voltar != "s":
             print("Saindo...")
             break
 
-    else:
-        print("Conta incorreta! Caso erre 3 vezes sua conta será bloqueada.")
 
-    limite += 1
-
-if limite == 3:
-    print("Conta bloqueada!")
+main()
