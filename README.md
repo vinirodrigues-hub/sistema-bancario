@@ -19,7 +19,6 @@ O sistema simula operações basicas de uma conta bacaria através de um menu in
 3. Abra a pasta do projeto no VS Code ou outro editor.
 4. Execute o arquivo principal pelo terminal.
 # Possíveis melhorias futuras
-- Separar em funções
 - Interface gráfica ou versão web
 # Autor 
 Vinícius Silva Rodrigues - (vinirodrigues-hub) - Estudante de Engenharia de Software - UDF Centro Universitário
